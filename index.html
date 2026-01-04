@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- SECURITY: Content Security Policy (CSP) -->
+<meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://assets.mixkit.co data:;">
+<!-- Open Graph / Social Media -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="GANGRENE | Poète Maudit">
+<meta property="og:description" content="Искусство должно ранить. Сборник стихов.">
+<meta property="og:image" content="preview.png">
+<meta property="og:url" content="https://amocraft123.github.io/GANGRENE/">
+<meta name="twitter:card" content="summary_large_image">
+<title>GANGRENE | Poète Maudit</title>
+<link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+<style>
+    /* --- CSS IMPLANTS --- */
+    :root {
+        --bg-color: #050505;
+        --text-main: #e0e0e0;
+        --text-muted: #888888;
+        --accent: #8a0000;
+        --font-heading: 'Playfair Display', serif;
+        --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    /* ATMOSPHERE */
+    ::selection {
+        background: var(--accent);
+        color: #000;
+        text-shadow: none;
+    }
+
+    @keyframes dyingLight {
+        0% {
+            opacity: 0.05;
+        }
+
+        50% {
+            opacity: 0.02;
+        }
+
+        100% {
+            opacity: 0.05;
+        }
+    }
+
+    /* Noise Texture */
+    .noise-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none !important;
+        background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+        z-index: 1;
+        animation: dyingLight 10s infinite;
+    }
+
+    /* Layout */
+    .hero {
+        padding: 6rem 0 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        z-index: 10;
+    }
+
+    .hero h1 {
+        font-family: var(--font-heading);
+        font-size: 5rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.5rem;
+        color: var(--text-main);
+        cursor: pointer;
+        transition: transform 0.1s;
+    }
+
+    .hero h1:hover {
+        /* Heartbeat triggers via JS/CSS */
+    }
+
+    .heartbeat-anim {
+        animation: heartbeat 1s infinite;
+        color: var(--accent);
+        text-shadow: 0 0 20px rgba(138, 0, 0, 0.6);
+    }
+
+    @keyframes heartbeat {
+        0% {
+            transform: scale(1);
+        }
+
+        15% {
+            transform: scale(1.05);
+        }
+
+        30% {
+            transform: scale(1);
+        }
+
+        45% {
+            transform: scale(1.05);
+        }
+
+        60% {
+            transform: scale(1);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .subtitle {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        color: var(--text-muted);
+        font-style: italic;
+    }
+
+    .divider {
+        width: 1px;
+        height: 60px;
+        background-color: var(--accent);
+        margin: 2rem auto 0;
+        opacity: 0.7;
+    }
+
+    /* Collection Notice */
+    .collection-notice {
+        margin-top: 1.5rem;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent);
+        opacity: 0.8;
+        border: 1px solid var(--accent);
+        padding: 0.5rem 1rem;
+        animation: pulseNotice 4s infinite;
+    }
+
+    @keyframes pulseNotice {
+        0% {
+            box-shadow: 0 0 0 0 rgba(138, 0, 0, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 10px rgba(138, 0, 0, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(138, 0, 0, 0);
+        }
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        font-size: 1.5rem;
+        opacity: 0.5;
+        animation: pulse 2s infinite;
+    }
+
+    .manifesto {
+        max-width: 600px;
+        margin: 0 auto 6rem;
+        text-align: center;
+        padding: 0 1rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    .manifesto p {
+        font-family: var(--font-heading);
+        font-size: 1.4rem;
+        font-style: italic;
+    }
+
+    .signature {
+        display: block;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: var(--accent);
+        font-family: var(--font-body);
+        letter-spacing: 0.2em;
+    }
+
+    /* Audio Toggle */
+    .audio-control {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+        background: transparent;
+        border: 1px solid var(--text-muted);
+        color: var(--text-muted);
+        padding: 0.5rem 1rem;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.3s;
+    }
+
+    .audio-control:hover {
+        border-color: var(--text-main);
+        color: var(--text-main);
+    }
+
+    .audio-control.playing {
+        border-color: var(--accent);
+        color: var(--accent);
+        box-shadow: 0 0 10px rgba(138, 0, 0, 0.3);
+    }
+
+    /* Oracle */
+    .oracle-section {
+        text-align: center;
+        margin-bottom: 4rem;
+        position: relative;
+        z-index: 20;
+    }
+
+    .oracle-btn {
+        background: transparent;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        padding: 1rem 2rem;
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .oracle-btn:hover {
+        background: var(--accent);
+        color: #000;
+        box-shadow: 0 0 20px var(--accent);
+    }
+
+    .oracle-result {
+        margin-top: 1.5rem;
+        font-family: var(--font-heading);
+        font-style: italic;
+        min-height: 2rem;
+        transition: opacity 0.5s;
+        color: var(--text-main);
+    }
+
+    .oracle-share-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        margin-top: 1rem;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transition: color 0.3s;
+    }
+
+    .oracle-share-btn:hover {
+        color: var(--accent);
+    }
+
+    /* Feed - Centered */
+    .poems-feed {
+        padding: 4rem 1rem;
+        max-width: 700px;
+        margin: 0 auto;
+        /* Centered */
+        position: relative;
+        z-index: 10;
+    }
+
+    .poem-card {
+        margin-bottom: 20vh;
+        text-align: center;
+        opacity: 0;
+        /* JS will reveal */
+        transform: translateY(20px);
+        transition: opacity 1s, transform 1s;
+    }
+
+    .poem-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .poem-title {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .poem-body {
+        font-size: 1.1rem;
+        color: #ccc;
+        line-height: 1.8;
+        text-align: left;
+        padding-left: 1.5rem;
+        border-left: 1px solid rgba(138, 0, 0, 0.3);
+        /* Subtle blood line */
+        display: inline-block;
+        /* Content width */
+    }
+
+    /* Centering the container of left-aligned text */
+    .poem-content-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+
+    .poem-line {
+        display: block;
+        transition: 0.4s;
+    }
+
+    .poem-line:hover {
+        color: var(--accent);
+        filter: blur(0.5px);
+        text-shadow: 0 0 5px rgba(138, 0, 0, 0.5);
+    }
+
+    .poem-meta {
+        margin-top: 1.5rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .site-footer {
+        padding: 2rem;
+        text-align: center;
+        color: var(--text-muted);
+        border-top: 1px solid #111;
+        margin-top: 4rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    .social-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .social-link:hover {
+        color: var(--accent);
+    }
+
+    /* Animations */
+    @keyframes pulse {
+        0% {
+            transform: translateY(0);
+            opacity: 0.3
+        }
+
+        50% {
+            transform: translateY(10px);
+            opacity: 0.8
+        }
+
+        100% {
+            transform: translateY(0);
+            opacity: 0.3
+        }
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 1.2s forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0)
+        }
+    }
+
+    .delay-1 {
+        animation-delay: 0.3s;
+    }
+
+    .delay-2 {
+        animation-delay: 0.6s;
+    }
+
+    .delay-3 {
+        animation-delay: 1.2s;
+    }
+</style>
+</head>
+
+<body>
+
+    <div id="app">
+        <div class="noise-overlay"></div>
+
+        <header class="hero">
+            <div class="hero-content">
+                <h1 class="fade-in-up" id="main-title">GANGRENE</h1>
+                <p class="subtitle fade-in-up delay-1">Poète Maudit</p>
+                <div class="collection-notice fade-in-up delay-2">Сборник стихов в разработке</div>
+                <div class="divider fade-in-up delay-2"></div>
+            </div>
+            <div class="scroll-indicator fade-in delay-3"><span>&#8595;</span></div>
+        </header>
+
+        <button id="audio-toggle" class="audio-control fade-in delay-3">Sound: Off</button>
+        <audio id="bg-audio" loop>
+            <source src="https://assets.mixkit.co/active_storage/sfx/2515/2515-preview.mp3" type="audio/mp3">
+        </audio>
+        <audio id="heartbeat-sfx">
+            <source src="https://assets.mixkit.co/active_storage/sfx/2111/2111-preview.mp3" type="audio/mp3">
+        </audio>
+
+        <section class="manifesto fade-in-up delay-3">
+            <p>
+                "Искусство должно ранить. <br>
+                Если слово не оставляет шрама — <br>
+                оно было сказано зря."
+                <span class="signature">— manifeste du poète</span>
+            </p>
+        </section>
+
+        <!-- ORACLE FEATURE (Engagement) -->
+        <section class="oracle-section fade-in-up delay-3">
+            <button id="oracle-btn" class="oracle-btn">Спросить у Тьмы</button>
+            <div id="oracle-result" class="oracle-result"></div>
+            <button id="oracle-share" class="oracle-share-btn" style="display:none;">Поделиться болью</button>
+        </section>
+
+        <main class="poems-feed" id="poems-feed"></main>
+
+        <footer class="site-footer">
+            <a href="https://www.instagram.com/gangrene_energnag/" target="_blank" class="social-link">Instagram</a>
+            <span class="separator">|</span>
+            <a href="https://www.threads.net/@gangrene_energnag" target="_blank" class="social-link">Threads</a>
+        </footer>
+    </div>
+
+    <script>
+        /* --- JS LOGIC --- */
+        const poems = [
+            {
+                id: 5, date: "2024", title: "Монах",
+                content: "Под жёлтыми листьями,\nПамять легла слоями,\nПокрытая коркой,\nСознание его\nГниёт одеялом.\nУ покоявшИх,\nЗабытых,\nЖалких вещей,\nСреди них: добро, всепрощанье и милости дней.\nМёртвым следом слоняется старый монах,\nНе нашел он ни правды, \nНи истины,\nСмысла нет: ни в дверях, ни в ключах.\nИ в глазницах теперь \nТолько земля,\nЧтобы не видеть грехов \nСвоих никогда."
+            },
+            {
+                id: 4, date: "2024", title: "Времени нет",
+                content: "Хотят чтоб изрыгала рифмой,\nКак небо дождём,\nЛить и лить бессмысленный бред.\nСохранила мотив и ритм,\nНО ПРИЧЕМ:\nПРИСУТСТВИЕ\nСЛОЖНЫХ\nИГРАЮЩИХ\nПОДОБАЮЩИХ\nИСПОЛНЯЮЩИХ\nПОГЛОЩАЮЩИХ\nСтрочек и глав.\nУ меня из учебников: только букварь.\nЯ б писала друзья: каждый день.\nИ читала б вам: мне не лень.\nТолько ни крохи теперь на столе,\nМне жить надо.\nА времени нет."
+            },
+            {
+                id: 1, date: "2026", title: "Память",
+                content: "Люди чокаются,\nкак будто память можно\nзаглушить шампанским.\nОбещают себе\nне наступать,\nи идут\nточно туда же.\nГрабли терпеливы.\nОни не злятся.\nОни знают:\nчеловек вернётся.\nМеняется дата,\nменяется календарь,\nно лоб всё тот же."
+            },
+            {
+                id: 2, date: "2024", title: "Корабль доверий",
+                content: "Предугадываю нити событий,\nмой корабль доверий\nуже в отплытии.\nЯ знаю,\nкогда слова становятся липкими,\nзнаю,\nкогда отношения тонут в зыбкости.\nМера моих настороженностей...\nприравнивается к гибели\nмоих возможностей,\nнежностей\nи мнимых связей\nс самим собой."
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const feed = document.getElementById('poems-feed');
+
+            // Render Poems
+            poems.forEach(poem => {
+                const card = document.createElement('article');
+                card.className = 'poem-card';
+                const lines = poem.content.split('\n').map(line => line.trim() === '' ? '<br>' : `<span class="poem-line">${line}</span>`).join('<br>');
+
+                card.innerHTML = `
+        <h2 class="poem-title">${poem.title}</h2>
+        <div class="poem-content-wrapper">
+            <div class="poem-body">${lines}</div>
+        </div>
+        <div class="poem-meta">// ${poem.date}</div>
+      `;
+                feed.appendChild(card);
+            });
+
+            // --- DECODER EFFECT ---
+            const cyrillic = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+            const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const nums = '0123456789';
+            const katakana = 'アイウエオカキクケコサシスセソタチツテト';
+            const chars = cyrillic + latin + nums + katakana;
+
+            const scrambleText = (el) => {
+                const originalText = el.innerText;
+                let iterations = 0;
+
+                const interval = setInterval(() => {
+                    el.innerText = originalText.split('')
+                        .map((letter, index) => {
+                            if (index < iterations) return originalText[index];
+                            return chars[Math.floor(Math.random() * chars.length)];
+                        })
+                        .join('');
+
+                    if (iterations >= originalText.length) clearInterval(interval);
+                    iterations += 1 / 2; // Speed
+                }, 30);
+            }
+
+            // Observer with Scramble Trigger
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Scramble title if not already done
+                        const title = entry.target.querySelector('.poem-title');
+                        if (title && !title.dataset.scrambled) {
+                            scrambleText(title);
+                            title.dataset.scrambled = "true";
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.poem-card').forEach(el => observer.observe(el));
+
+            // Audio
+            const audio = document.getElementById('bg-audio');
+            const btn = document.getElementById('audio-toggle');
+            if (audio && btn) {
+                audio.volume = 0.5;
+                btn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        audio.play().then(() => {
+                            btn.textContent = "Sound: On";
+                            btn.classList.add('playing');
+                        });
+                    } else {
+                        audio.pause();
+                        btn.textContent = "Sound: Off";
+                        btn.classList.remove('playing');
+                    }
+                });
+            }
+
+            // Heartbeat Logic
+            const mainTitle = document.getElementById('main-title');
+            const hbAudio = document.getElementById('heartbeat-sfx');
+            if (mainTitle && hbAudio) {
+                hbAudio.volume = 0.6;
+                mainTitle.addEventListener('mouseenter', () => {
+                    mainTitle.classList.add('heartbeat-anim');
+                    hbAudio.currentTime = 0;
+                    hbAudio.play().catch(() => { });
+                });
+                mainTitle.addEventListener('mouseleave', () => {
+                    mainTitle.classList.remove('heartbeat-anim');
+                    hbAudio.pause();
+                });
+            }
+
+            // --- ORACLE LOGIC ---
+            const oracleBtn = document.getElementById('oracle-btn');
+            const oracleResult = document.getElementById('oracle-result');
+            const darkQuotes = [
+                "Тоска ничем неизмерима.",
+                "Грабли терпеливы. Они не злятся.",
+                "Смысла нет: ни в дверях, ни в ключах.",
+                "В глазницах теперь только земля.",
+                "Время не лечит, оно лишь учит боли.",
+                "Искусство требует жертв. Ты — жертва.",
+                "Посмотри в бездну, пока она не моргнула."
+            ];
+
+            if (oracleBtn && oracleResult) {
+                oracleBtn.addEventListener('click', () => {
+                    // Glitch effect before showing
+                    oracleResult.style.opacity = 0;
+                    oracleResult.innerText = "Processing...";
+
+                    setTimeout(() => {
+                        const randomQuote = darkQuotes[Math.floor(Math.random() * darkQuotes.length)];
+                        oracleResult.innerText = `"${randomQuote}"`;
+                        oracleResult.style.opacity = 1;
+                    }, 500);
+                });
+            }
+
+            // Dynamic Title (Come back...)
+            document.addEventListener('visibilitychange', () => {
+                document.title = document.hidden ? "Вернись в темноту..." : "GANGRENE | Poète Maudit";
+            });
+        });
+    </script>
+</body>
+
+</html>
